@@ -29,6 +29,12 @@ const SYMPTOMS: { label: string; href: string; icon: IconName }[] = [
   { label: "Thermostat not responding", href: `${serviceHref("emergency-hvac-calgary")}#thermostat`, icon: "thermostat" },
   { label: "Smells like burning", href: `${serviceHref("emergency-hvac-calgary")}#burning-smell`, icon: "smoke" },
   { label: "Ice on the AC unit", href: `${serviceHref("ac-repair-calgary")}#ice`, icon: "alert" },
+  // Commercial refrigeration — all go to the walk-in page.
+  { label: "Walk-in cooler not holding temperature", href: `${serviceHref("walk-in-cooler-repair-calgary")}#not-holding-temp`, icon: "cooler" },
+  { label: "Ice building up in the freezer", href: `${serviceHref("walk-in-cooler-repair-calgary")}#icing-up`, icon: "snow" },
+  { label: "Cooler running constantly", href: `${serviceHref("walk-in-cooler-repair-calgary")}#running-constantly`, icon: "clock" },
+  { label: "Water on the floor under the unit", href: `${serviceHref("walk-in-cooler-repair-calgary")}#water-on-floor`, icon: "alert" },
+  { label: "Display case warming up", href: serviceHref("walk-in-cooler-repair-calgary"), icon: "thermostat" },
 ];
 
 const STATS = [
@@ -57,6 +63,13 @@ export default function Home() {
               </span>
             </h1>
             <p className="mt-4 max-w-xl text-xl font-semibold text-ink-soft">We answer when it&apos;s 2am and the house is cold.</p>
+            <p className="mt-2 max-w-xl text-lg text-ink-soft">
+              Homes and commercial kitchens — furnaces, AC and{" "}
+              <Link href={serviceHref("commercial-refrigeration-calgary")} className="font-semibold text-frost-deep underline underline-offset-4">
+                commercial refrigeration
+              </Link>
+              .
+            </p>
 
             <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-start">
               <CallButton />

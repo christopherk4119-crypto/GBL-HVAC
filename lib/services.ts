@@ -1,4 +1,6 @@
+import type { StaticImageData } from "next/image";
 import type { IconName } from "@/components/Icons";
+import walkInEvaporator from "@/public/images/walk-in-cooler-evaporator-repair-calgary-gbl-hvac-web.jpg";
 
 export type Service = {
   slug: string;
@@ -17,6 +19,8 @@ export type Service = {
   extra: { heading: string; paras: string[]; list?: string[] }[];
   cost: string[];
   related: string[];
+  photos?: { src: StaticImageData; alt: string }[]; // real job photos only
+  faqs?: { q: string; a: string }[]; // rendered on the page + FAQPage schema
 };
 
 // Used on every service page's cost section until the client supplies numbers.
@@ -285,7 +289,7 @@ export const SERVICES: Service[] = [
       },
     ],
     cost: [SAME_RATE, QUOTE_FIRST],
-    related: ["furnace-repair-calgary", "ac-repair-calgary", "hvac-maintenance-calgary"],
+    related: ["furnace-repair-calgary", "ac-repair-calgary", "walk-in-cooler-repair-calgary"],
   },
 
   // ───────────────────────────────── AC REPAIR ─────────────────────────────────
@@ -356,7 +360,7 @@ export const SERVICES: Service[] = [
       },
     ],
     cost: [QUOTE_FIRST, SAME_RATE],
-    related: ["air-conditioning-installation-calgary", "heat-pump-installation-calgary", "hvac-maintenance-calgary"],
+    related: ["air-conditioning-installation-calgary", "commercial-refrigeration-calgary", "hvac-maintenance-calgary"],
   },
 
   // ───────────────────────────────── AC INSTALLATION ─────────────────────────────────
@@ -712,7 +716,151 @@ export const SERVICES: Service[] = [
       },
     ],
     cost: [QUOTE_FIRST, SAME_RATE],
-    related: ["furnace-repair-calgary", "duct-cleaning-calgary", "ac-repair-calgary"],
+    related: ["furnace-repair-calgary", "commercial-refrigeration-calgary", "ac-repair-calgary"],
+  },
+  // ───────────────────────────────── COMMERCIAL REFRIGERATION ─────────────────────────────────
+  {
+    slug: "commercial-refrigeration-calgary",
+    short: "Commercial Refrigeration",
+    title: "Commercial Refrigeration Calgary — 24/7 | GBL HVAC",
+    h1: "Commercial Refrigeration in Calgary",
+    description:
+      "Walk-ins, reach-ins, display cases, prep tables and ice machines — installed, repaired and maintained across Calgary, 24/7. Call GBL HVAC: 403-970-6988.",
+    promise: "Your cooler quits on a Saturday night. Call — we answer 24/7, same rate as a Tuesday.",
+    card: { title: "Keep the kitchen cold", blurb: "Walk-ins, reach-ins, display cases and ice machines." },
+    icon: "cooler",
+    tone: "cool",
+    serviceType: "Commercial refrigeration",
+    intro: [
+      "When a home furnace fails, the house gets cold. When a commercial cooler fails, the stock starts going bad and the clock starts on what you'll throw out. We install, repair and maintain commercial refrigeration for restaurants, bakeries, cafés, grocery and convenience stores, food processors and cold storage across Calgary and the surrounding area.",
+      "Same phone number, same hours as the rest of the business: 403-970-6988, 24 hours a day, 7 days a week. No extra charge for nights, weekends or holidays — which matters when the walk-in quits after close on a Saturday.",
+    ],
+    signs: [
+      { title: "Temperature drifting up", body: "The thermometer reads a few degrees higher every check. Something is losing the battle — a dirty condenser, a failing fan, low refrigerant or a door that isn't sealing." },
+      { title: "Unit running nonstop", body: "A cooler that never cycles off is working too hard. It usually means it can't reach temperature, and the compressor is paying for it." },
+      { title: "Ice where it shouldn't be", body: "Ice on the evaporator coil, frost on the product, or a block of ice behind the fan guard points to a defrost problem or a door letting in warm, wet air." },
+      { title: "Water on the floor", body: "A plugged or frozen drain line, or a defrost cycle dumping more water than the drain can handle. It's a slip hazard before it's anything else." },
+      { title: "Display case sweating or warming", body: "Fogged glass, warm product at the front, or lights on but no cold air — usually airflow, a fan motor or a dirty coil." },
+      { title: "Ice machine slow or making bad ice", body: "Thin, cloudy or hollow ice, or a bin that never fills. Often scale and a dirty water system." },
+      { title: "New noises", body: "Rattling, grinding or a compressor that clicks on and off quickly. Worn parts tend to get louder before they quit." },
+    ],
+    steps: [
+      { title: "You call, we answer", body: "Tell us what the unit is, what temperature it's holding and how long it's been off. That decides whether you should start moving product now." },
+      { title: "Find the fault", body: "We check the refrigerant charge, condensing unit, evaporator, fans, defrost controls, drain, door gaskets and electrical, and work out why it failed — not just what failed." },
+      { title: "Price before work", body: "You get the price for the repair before we start. If a part needs ordering, we'll tell you straight and talk through keeping product cold until it's in." },
+      { title: "Fix it and prove it", body: "After the repair we watch it pull down to temperature and hold it before we call it done." },
+    ],
+    extra: [
+      {
+        heading: "What we work on",
+        paras: ["Install, repair and maintenance on:"],
+        list: [
+          "Walk-in coolers and walk-in freezers",
+          "Reach-in fridges and freezers",
+          "Display cases and merchandisers",
+          "Prep tables and under-counter units",
+          "Ice machines",
+          "Condensing units and evaporators",
+        ],
+      },
+      {
+        heading: "Who calls us",
+        paras: [
+          "Restaurants and commercial kitchens. Bakeries and cafés. Grocery and convenience stores. Food processing and cold storage. Anywhere that loses money every hour the cold stops.",
+          "Already have an HVAC contractor for the rooftop units? Plenty of kitchens run one company for heating and cooling and another for refrigeration. We do both, so one call covers the furnace in the back office and the walk-in in the kitchen.",
+        ],
+      },
+      {
+        heading: "Maintenance keeps the 2am calls away",
+        paras: [
+          "Most commercial refrigeration failures start as a dirty condenser coil. Grease and flour dust coat it, the system runs hotter and longer, and eventually the compressor or a fan motor gives out — usually on the busiest weekend of the year. Scheduled cleaning and checks catch that early. Call to set up a schedule that fits your kitchen.",
+        ],
+      },
+    ],
+    cost: [SAME_RATE, QUOTE_FIRST],
+    related: ["walk-in-cooler-repair-calgary", "emergency-hvac-calgary", "hvac-maintenance-calgary"],
+  },
+
+  // ───────────────────────────────── WALK-IN COOLER REPAIR (commercial money page) ─────────────────────────────────
+  {
+    slug: "walk-in-cooler-repair-calgary",
+    short: "Walk-In Cooler Repair",
+    title: "Walk-In Cooler Repair Calgary — 24/7 | GBL HVAC",
+    h1: "Walk-In Cooler and Freezer Repair in Calgary",
+    description:
+      "Walk-in cooler or freezer not holding temp? GBL HVAC repairs walk-ins across Calgary 24/7 — nights and weekends at the same rate. Call 403-970-6988.",
+    promise: "Walk-in not holding temperature? Call now — every hour counts against the stock.",
+    card: { title: "Walk-in back to temp", blurb: "Walk-in cooler and freezer repair, any hour." },
+    icon: "cooler",
+    tone: "cool",
+    serviceType: "Walk-in cooler and freezer repair",
+    intro: [
+      "A walk-in that won't hold temperature is a clock running against everything on the shelves. Meat, dairy, prepped food, dough — once it's been warm too long, it goes in the bin. We repair walk-in coolers and walk-in freezers for restaurants, bakeries, grocery stores and food businesses across Calgary and the surrounding area.",
+      "Call 403-970-6988 any hour. We answer 24/7, and a Saturday-night call costs the same as a Tuesday-morning one.",
+    ],
+    signs: [
+      { id: "not-holding-temp", title: "Not holding temperature", body: "The thermometer keeps creeping up, or it pulls down overnight and loses it during service. Low refrigerant, a failing condenser fan, a dirty coil or a bad door seal are the usual causes." },
+      { id: "running-constantly", title: "Running constantly", body: "The condensing unit never shuts off. It's working flat out and still not reaching temperature — and the compressor is wearing out while it tries." },
+      { id: "icing-up", title: "Ice building on the evaporator coil", body: "The coil above the door turns into a block of ice and airflow drops. Usually a defrost heater, timer or control problem, or warm, wet air getting in through the door." },
+      { id: "water-on-floor", title: "Water pooling on the floor", body: "A drain line that's plugged or frozen, or a drain heater that's failed. Water under the evaporator is a slip hazard and a sign the defrost water has nowhere to go." },
+      { title: "Door seal failing", body: "Torn gaskets, a door that doesn't close on its own, or a frost line around the frame. Every gap lets in warm air and moisture." },
+      { title: "Compressor short cycling", body: "The condensing unit clicks on, runs briefly, clicks off, repeat. Electrical, pressure or control problems — and hard on the compressor." },
+      { title: "Fans not spinning", body: "Evaporator fans inside or the condenser fan outside stopped or slowed. No air moving across the coil means no cooling." },
+    ],
+    steps: [
+      { title: "Diagnose the fault", body: "We start with what the box is doing: temperatures, pressures, which fans run, whether the compressor starts and stays on. Then we trace it back to the cause." },
+      { title: "Check the refrigerant charge", body: "If it's low, it leaked. We look for where, because topping it up without finding the leak just books the same call for next month." },
+      { title: "Inspect both coils", body: "The evaporator inside the box and the condenser outside or on the roof. A coil packed with ice, grease or dust can't move heat." },
+      { title: "Test the defrost cycle", body: "Heaters, timer or control, and the drain. A defrost problem is behind most iced-up evaporators." },
+      { title: "Check door seals and hinges", body: "Gaskets, closers, hinges and the heater strip on freezer doors. A door that doesn't seal undoes everything else." },
+      { title: "Verify it holds", body: "After the repair we watch the box pull down to temperature and hold it. You get the price before any repair starts." },
+    ],
+    extra: [
+      {
+        heading: "Why it's urgent",
+        paras: [
+          "Product loss starts within hours. A walk-in full of protein and dairy can be worth more than the repair several times over, and once food has sat above safe cold-holding temperature for too long, it has to go.",
+          "Alberta's food rules require potentially hazardous food to be held cold — 4°C or colder for coolers. A health inspector who finds your walk-in running warm isn't interested in why. If you're unsure what applies to your operation, your Alberta Health Services inspector is the one to ask.",
+        ],
+      },
+      {
+        heading: "24/7 emergency service",
+        paras: [
+          "A cooler failing on a Saturday night is exactly the call we take. Same rate at 2am as at 2pm, weekends and holidays included.",
+          "While you wait: keep the door shut, move the most valuable or most sensitive product to a reach-in if you have room, and write down the temperature and the time. It helps with the diagnosis and with any insurance claim.",
+        ],
+      },
+    ],
+    cost: [SAME_RATE, QUOTE_FIRST],
+    related: ["commercial-refrigeration-calgary", "emergency-hvac-calgary", "hvac-maintenance-calgary"],
+    photos: [
+      {
+        src: walkInEvaporator,
+        alt: "Evaporator unit inside a walk-in cooler repaired by GBL HVAC in Calgary",
+      },
+    ],
+    faqs: [
+      {
+        q: "How fast can you get here if my cooler goes down?",
+        a: "We answer 24/7 across Calgary and the surrounding towns. Call 403-970-6988, tell us where you are and what the box is doing, and you'll get a straight answer on when we can be there.",
+      },
+      {
+        q: "My walk-in is icing up — what causes that?",
+        a: "Usually one of three things: a defrost problem (heater, timer or control), warm, wet air getting in through a bad door seal or a door left open, or low airflow from a failed fan or dirty coil. Keep the door shut and call — we'll tell you whether to shut the unit down while you wait.",
+      },
+      {
+        q: "Can you service it outside business hours?",
+        a: "Yes. We work 24 hours a day, 7 days a week, and there's no extra charge for nights, weekends or holidays.",
+      },
+      {
+        q: "Do you do maintenance contracts?",
+        a: "We do scheduled maintenance for commercial refrigeration — coil cleaning, defrost and drain checks, door seals and a full system check. Call 403-970-6988 to set up a schedule that suits your kitchen.",
+      },
+      {
+        q: "What temperature should a walk-in cooler hold?",
+        a: "In Alberta, potentially hazardous food has to be kept at 4°C or colder, so a walk-in cooler should hold at or below that. Walk-in freezers should keep food frozen solid; most run around -18°C. If yours is drifting above those, call.",
+      },
+    ],
   },
 ];
 

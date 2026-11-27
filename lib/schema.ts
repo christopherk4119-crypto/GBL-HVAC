@@ -7,7 +7,8 @@ export const businessSchema = {
   "@type": ["LocalBusiness", "HVACBusiness"],
   "@id": BUSINESS_ID,
   name: BUSINESS.name,
-  description: "24/7 furnace repair, HVAC installation, maintenance and air conditioning service in Calgary.",
+  description:
+    "24/7 furnace repair, HVAC installation, maintenance, air conditioning and commercial refrigeration service in Calgary.",
   url: SITE_URL,
   telephone: BUSINESS.phoneE164,
   foundingDate: BUSINESS.founded,

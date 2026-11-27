@@ -19,8 +19,8 @@ export default function ServicesIndex() {
       <section className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
         <h1 className="text-4xl font-black tracking-tight sm:text-5xl">HVAC Services in Calgary</h1>
         <p className="mt-3 max-w-2xl text-xl font-semibold text-ink-soft">
-          Install, repair and maintain — furnaces, air conditioners, heat pumps, ductless systems, heaters, window units and air
-          ducts. Homes and businesses.
+          Install, repair and maintain — furnaces, air conditioners, heat pumps, ductless systems, heaters, window units, air
+          ducts and commercial refrigeration. Homes and businesses.
         </p>
         <CallButton className="mt-6" />
 
@@ -32,9 +32,6 @@ export default function ServicesIndex() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-lg text-ink-soft">
-          We also do commercial refrigeration — call to talk about your job.
-        </p>
       </section>
       <FinalCta />
     </>

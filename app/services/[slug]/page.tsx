@@ -1,12 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CallButton, PhoneLink } from "@/components/Call";
 import { CheckIcon, ClockIcon } from "@/components/Icons";
 import { FinalCta, ServiceCard } from "@/components/Sections";
+import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { SERVICES, getService, serviceHref } from "@/lib/services";
-import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 
 export const dynamicParams = false;
 
@@ -41,6 +43,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     <>
       <JsonLd data={serviceSchema(s)} />
       <JsonLd data={breadcrumbSchema(crumbs)} />
+      {s.faqs ? <JsonLd data={faqSchema(s.faqs)} /> : null}
 
       {/* H1 + promise + call, all above the fold */}
       <section className="bg-paper">
@@ -83,6 +86,22 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <p key={p.slice(0, 32)}>{p}</p>
           ))}
         </div>
+
+        {/* Real job photos. Not the LCP element, so they lazy-load (next/image default). */}
+        {s.photos ? (
+          <div className={`mt-8 grid gap-4 ${s.photos.length > 1 ? "sm:grid-cols-2" : "sm:max-w-md"}`}>
+            {s.photos.map((ph) => (
+              <Image
+                key={ph.alt}
+                src={ph.src}
+                alt={ph.alt}
+                sizes={s.photos!.length > 1 ? "(min-width: 896px) 430px, (min-width: 640px) 48vw, calc(100vw - 32px)" : "(min-width: 640px) 448px, calc(100vw - 32px)"}
+                placeholder="blur"
+                className="h-auto w-full rounded-xl"
+              />
+            ))}
+          </div>
+        ) : null}
 
         <h2 className="mt-10 text-3xl font-black tracking-tight">Signs you need this</h2>
         <ul className="mt-4 grid gap-3">
@@ -141,6 +160,15 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             ))}
           </div>
         </section>
+
+        {s.faqs ? (
+          <section className="mt-12">
+            <h2 className="text-3xl font-black tracking-tight">Questions we get</h2>
+            <div className="mt-4">
+              <Faq items={s.faqs} />
+            </div>
+          </section>
+        ) : null}
 
         <div className="mt-10 rounded-xl border-2 border-flame p-5 sm:p-6">
           <p className="text-2xl font-black">Call now — someone picks up.</p>

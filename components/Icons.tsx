@@ -114,6 +114,13 @@ export const PinIcon = ({ className = "h-6 w-6" }: P) => (
   </svg>
 );
 
+export const CoolerIcon = ({ className = "h-7 w-7" }: P) => (
+  <svg {...base} className={className}>
+    <rect x="5" y="2" width="14" height="20" rx="2" />
+    <path d="M5 10h14M8 6v2M8 13v3" />
+  </svg>
+);
+
 export const ICONS = {
   flame: FlameIcon,
   snow: SnowIcon,
@@ -127,6 +134,7 @@ export const ICONS = {
   power: PowerOffIcon,
   house: HouseIcon,
   duct: DuctIcon,
+  cooler: CoolerIcon,
 } as const;
 
 export type IconName = keyof typeof ICONS;
